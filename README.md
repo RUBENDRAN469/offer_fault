@@ -276,3 +276,4 @@ See [SECURITY.md](SECURITY.md) and `/.well-known/security.txt`.
 
 ---
 Built for India 🇮🇳 — DPDP Act 2023 · ISO/IEC 27701 · WCAG 2.1 AA · [MIT License](LICENSE)
+
