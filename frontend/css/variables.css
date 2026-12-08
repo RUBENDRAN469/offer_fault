@@ -1,0 +1,190 @@
+/**
+ * OfferVault Design System — CSS Custom Properties
+ * Professional palette: Deep Navy × Gold × Trust Blue
+ * NO gradient colors — deliberate, authoritative tone
+ */
+
+/* =====================================================
+   LIGHT THEME (default)
+   ===================================================== */
+:root,
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg-primary:       #F0F4F8;
+  --bg-surface:       #FFFFFF;
+  --bg-elevated:      #FAFBFC;
+  --bg-sunken:        #E8EDF3;
+  --bg-overlay:       rgba(13, 27, 42, 0.5);
+
+  /* Text */
+  --text-primary:     #0D1B2A;
+  --text-secondary:   #2D4A6E;
+  --text-muted:       #5A7A9A;
+  --text-inverse:     #F0F4F8;
+  --text-on-gold:     #0D1B2A;
+
+  /* Brand Colors */
+  --brand-navy:       #0D1B2A;
+  --brand-navy-mid:   #1A3A5C;
+  --brand-gold:       #C9A84C;
+  --brand-gold-light: #E8C96A;
+  --brand-gold-dark:  #A67C2A;
+  --brand-blue:       #136f7f;
+  --brand-blue-light: #1a7f8e;
+
+  /* Semantic Colors */
+  --color-success:    #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning:    #9a4f1c;
+  --color-warning-bg: #FEF3C7;
+  --color-error:      #DC2626;
+  --color-error-bg:   #FEE2E2;
+  --color-info:       #0369A1;
+  --color-info-bg:    #E0F2FE;
+
+  /* Borders */
+  --border-color:     #CBD5E1;
+  --border-strong:    #94A3B8;
+  --border-brand:     #C9A84C;
+  --border-radius-sm: 6px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+  --border-radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px rgba(13,27,42,0.06), 0 1px 3px rgba(13,27,42,0.04);
+  --shadow-md:  0 4px 6px rgba(13,27,42,0.07), 0 2px 4px rgba(13,27,42,0.05);
+  --shadow-lg:  0 10px 15px rgba(13,27,42,0.10), 0 4px 6px rgba(13,27,42,0.05);
+  --shadow-xl:  0 20px 25px rgba(13,27,42,0.12), 0 10px 10px rgba(13,27,42,0.04);
+  --shadow-gold: 0 4px 14px rgba(201,168,76,0.30);
+
+  /* Typography */
+  --font-sans:   'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, 'Noto Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+  --font-display: 'Sora', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:   'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --font-size-xs:    0.75rem;
+  --font-size-sm:    0.875rem;
+  --font-size-base:  1rem;
+  --font-size-lg:    1.125rem;
+  --font-size-xl:    1.25rem;
+  --font-size-2xl:   1.5rem;
+  --font-size-3xl:   1.875rem;
+  --font-size-4xl:   2.25rem;
+  --font-size-5xl:   3rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Transitions */
+  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Status Badge Colors */
+  --status-offered:    #136f7f;
+  --status-accepted:   #15803D;
+  --status-declined:   #DC2626;
+  --status-withdrawn:  #9a4f1c;
+  --status-joined:     #136f7f;
+  --status-pending:    #D97706;
+  --status-verified:   #15803D;
+  --status-rejected:   #DC2626;
+  --status-expired:    #6B7280;
+
+  /* 3D Canvas */
+  --canvas-bg: transparent;
+}
+
+/* =====================================================
+   DARK THEME
+   ===================================================== */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-primary:       #070D1A;
+  --bg-surface:       #0D1B2A;
+  --bg-elevated:      #142234;
+  --bg-sunken:        #060C18;
+  --bg-overlay:       rgba(0, 0, 0, 0.7);
+
+  /* Text */
+  --text-primary:     #E8F4F8;
+  --text-secondary:   #A8C4DC;
+  --text-muted:       #6A8FA8;
+  --text-inverse:     #0D1B2A;
+  --text-on-gold:     #0D1B2A;
+
+  /* Brand Colors — same gold, adapted navy */
+  --brand-navy:       #E8F4F8;
+  --brand-navy-mid:   #A8C4DC;
+  --brand-gold:       #C9A84C;
+  --brand-gold-light: #E8C96A;
+  --brand-gold-dark:  #A67C2A;
+  --brand-blue:       #1a7f8e;
+  --brand-blue-light: #5fb8c6;
+
+  /* Semantic Colors */
+  --color-success:    #4ADE80;
+  --color-success-bg: rgba(74,222,128,0.12);
+  --color-warning:    #FCD34D;
+  --color-warning-bg: rgba(252,211,77,0.12);
+  --color-error:      #F87171;
+  --color-error-bg:   rgba(248,113,113,0.12);
+  --color-info:       #5fb8c6;
+  --color-info-bg:    rgba(95, 184, 198,0.12);
+
+  /* Borders */
+  --border-color:     #1E3A5C;
+  --border-strong:    #2D5A8A;
+  --border-brand:     #C9A84C;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md:  0 4px 6px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.25);
+  --shadow-lg:  0 10px 15px rgba(0,0,0,0.5), 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-xl:  0 20px 25px rgba(0,0,0,0.6), 0 10px 10px rgba(0,0,0,0.4);
+  --shadow-gold: 0 4px 20px rgba(201,168,76,0.25);
+
+  /* Canvas bg */
+  --canvas-bg: transparent;
+}
+
+/* =====================================================
+   ACCESSIBILITY: Reduced Motion
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast override */
+[data-high-contrast="true"] {
+  --border-color: currentColor;
+  --text-muted: var(--text-secondary);
+}
+
+/* Font size override (accessibility) */
+[data-font-size="large"] {
+  font-size: 112.5%;
+}
+[data-font-size="larger"] {
+  font-size: 125%;
+}

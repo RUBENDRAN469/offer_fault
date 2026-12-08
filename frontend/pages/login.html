@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" media="print" data-async-css>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"></noscript>
+  <meta name="description" content="Sign in to OfferVault — Offer Letter Trust & Verification Platform" />
+  <title>Sign In — OfferVault</title>
+  <link rel="stylesheet" href="../css/core.min.css?v=dc9dfddd3d">
+  <link rel="stylesheet" href="../css/pages/login.min.css?v=dc9dfddd3d">
+  <link rel="stylesheet" href="../css/theme.min.css?v=dc9dfddd3d" />
+  <link rel="stylesheet" href="../css/saas.min.css?v=dc9dfddd3d">
+  <script src="../js/min/display.min.js?v=dc9dfddd3d"></script>
+</head>
+<body>
+  <div class="ov-preloader" id="ov-preloader" aria-hidden="true"><span class="ov-preloader__bar"></span></div>
+  <a href="#main-form" class="skip-to-content">Skip to sign-in form</a>
+
+  <main class="auth-layout" id="main-form">
+
+    <!-- ── Form Panel ── -->
+    <section class="auth-panel--form" aria-label="Sign in">
+      <div class="auth-box" data-reveal>
+
+        <a href="../index.html" class="auth-box__logo">
+          <div class="auth-box__logo-mark" aria-hidden="true">OV</div>
+          <span class="auth-box__logo-text">OfferVault</span>
+        </a>
+
+        <h1 class="auth-box__title">Welcome back</h1>
+        <p class="auth-box__subtitle">Sign in to access your dashboard</p>
+
+        <!-- Error message region -->
+        <div
+          id="auth-error"
+          class="auth-error"
+          role="alert"
+          aria-live="assertive"
+          aria-atomic="true">
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">
+              Email address
+              <span class="form-label__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="form-input"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="email-hint"
+            />
+            <span id="email-hint" class="form-hint sr-only">Enter your registered email address</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">
+              Password
+              <span class="form-label__required" aria-hidden="true">*</span>
+            </label>
+            <div class="u-relative">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="form-input u-pr-3"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+                aria-required="true"
+               
+              />
+              <button
+                type="button"
+                id="toggle-pw"
+                class="btn btn--ghost pw-toggle"
+                aria-label="Show password"
+               
+              >
+                <span aria-hidden="true" id="toggle-pw-icon" class="pw-ico"><svg class="ico ico--eye ico-pw-show" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg><svg class="ico ico--eye-off ico-pw-hide" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn--primary btn--full u-mt-sm"
+            id="login-btn"
+           
+          >
+            <span id="login-btn-text">Sign In</span>
+          </button>
+        </form>
+
+        <div class="auth-divider">or try a demo account</div>
+
+        <div class="demo-accounts" aria-label="Demo accounts">
+          <button class="demo-btn" data-role="candidate" data-email="candidate@demo.com">
+            <span class="demo-btn__role"><svg class="ico ico--user" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M192,96a64,64,0,1,1-64-64A64,64,0,0,1,192,96Z" opacity="0.2"/><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg> Candidate</span>
+            <span>candidate@demo.com</span>
+          </button>
+          <button class="demo-btn" data-role="hr" data-email="hr@demo.com">
+            <span class="demo-btn__role"><svg class="ico ico--clipboard" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z" opacity="0.2"/><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg> HR</span>
+            <span>hr@demo.com</span>
+          </button>
+          <button class="demo-btn" data-role="company" data-email="company@demo.com">
+            <span class="demo-btn__role"><svg class="ico ico--building" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M136,32V216H40V85.35a8,8,0,0,1,3.56-6.66l80-53.33A8,8,0,0,1,136,32Z" opacity="0.2"/><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg> Company</span>
+            <span>company@demo.com</span>
+          </button>
+          <button class="demo-btn" data-role="admin" data-email="admin@demo.com">
+            <span class="demo-btn__role"><svg class="ico ico--shield-check" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity="0.2"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg> Admin</span>
+            <span>admin@demo.com</span>
+          </button>
+        </div>
+
+        <p class="auth-link">
+          Don't have an account?
+          <a href="./signup.html">Create one</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Brand Panel ── -->
+    <section class="auth-panel--brand" aria-hidden="true">
+      <div class="brand-shield"><svg class="ico ico--shield-check" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity="0.2"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg></div>
+      <h2 class="brand-tagline">Trust in Every<br>Offer Letter</h2>
+      <ul class="brand-features">
+        <li>DPDP Selective Disclosure</li>
+        <li>Fake-Offer Risk Scanner</li>
+        <li>SHA-256 Duplicate Detection</li>
+        <li>DPDP Act-ready Data Portability</li>
+        <li>WCAG 2.1 AA Accessible</li>
+      </ul>
+    </section>
+
+  </main>
+  <nav class="auth-footer-links" aria-label="Footer"><a href="privacy.html">Privacy &amp; Data</a> · <a href="demo.html">Live Demo</a> · <a href="verification.html">Check an Offer</a></nav>
+
+  <!-- ── Theme toggle (top-right) ── -->
+  <button
+    id="theme-toggle"
+    class="btn btn--ghost btn--icon u-corner-fixed"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode"
+   
+  ><svg class="ico ico--sun ico-when-dark" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg class="ico ico--moon ico-when-light" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity="0.2"/><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button>
+
+  <script defer src="../js/min/state.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/accessibility.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/ui.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/auth.min.js?v=dc9dfddd3d"></script>
+
+  <script defer src="../js/min/pages/login.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/nav.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/agents.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/chatbot.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/reveal.min.js?v=dc9dfddd3d"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OfferVault HR portal: issue offers with ORN, pre-scan risk flags and track the pipeline.">
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" media="print" data-async-css>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"></noscript>
+  <title>HR Dashboard — OfferVault</title>
+  <link rel="stylesheet" href="../css/core.min.css?v=dc9dfddd3d">
+  <link rel="stylesheet" href="../css/theme.min.css?v=dc9dfddd3d" />
+  <link rel="stylesheet" href="../css/saas.min.css?v=dc9dfddd3d">
+  <link rel="stylesheet" href="../css/pages/hr-verify.min.css?v=dc9dfddd3d">
+  <script src="../js/min/display.min.js?v=dc9dfddd3d"></script>
+</head>
+<body>
+  <div class="ov-preloader" id="ov-preloader" aria-hidden="true"><span class="ov-preloader__bar"></span></div>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <div id="toast-container" class="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- Settings Panel -->
+  <div id="settings-panel" class="settings-panel" hidden role="dialog" aria-modal="true" aria-label="Display & Accessibility settings">
+    <div class="settings-panel__header">
+      <h2 class="settings-panel__title">Display &amp; Accessibility</h2>
+      <button class="settings-panel__close" id="settings-close" aria-label="Close settings">
+        <svg class="ph" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" opacity="0.2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+      </button>
+    </div>
+    <div class="settings-panel__body">
+      <section class="settings-section" aria-labelledby="theme-heading">
+        <h3 id="theme-heading" class="settings-section__title">Theme</h3>
+        <div class="theme-switcher" role="group" aria-label="Choose theme">
+          <button class="theme-btn" data-theme="light" aria-pressed="false"><svg class="ico ico--sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg> Light</button>
+          <button class="theme-btn" data-theme="dark" aria-pressed="false"><svg class="ico ico--moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity="0.2"/><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg> Dark</button>
+          <button class="theme-btn" data-theme="system" aria-pressed="false"><svg class="ico ico--monitor" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,64v88H32V64A16,16,0,0,1,48,48H208A16,16,0,0,1,224,64Z" opacity="0.2"/><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></svg> System</button>
+        </div>
+      </section>
+      <section class="settings-section" aria-labelledby="font-heading">
+        <h3 id="font-heading" class="settings-section__title">Font Size</h3>
+        <div class="font-size-switcher" role="group" aria-label="Choose font size">
+          <button class="font-size-btn" data-size="default" aria-pressed="false">Default</button>
+          <button class="font-size-btn" data-size="large" aria-pressed="false">Large</button>
+          <button class="font-size-btn" data-size="larger" aria-pressed="false">Larger</button>
+        </div>
+      </section>
+      <section class="settings-section">
+        <label class="settings-toggle-label"><span>Reduce Motion</span>
+          <button id="motion-toggle" class="toggle-btn" role="switch" aria-checked="false"><span class="toggle-thumb"></span></button>
+        </label>
+        <label class="settings-toggle-label"><span>High Contrast</span>
+          <button id="contrast-toggle" class="toggle-btn" role="switch" aria-checked="false"><span class="toggle-thumb"></span></button>
+        </label>
+      </section>
+      <section class="settings-section">
+        <button id="reset-demo-btn" class="btn btn-outline btn--sm btn--full">Reset Demo Data</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" role="navigation" aria-label="HR navigation">
+      <div class="sidebar__brand">
+        <a href="../index.html">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0D1B2A"/><path d="M16 6L26 11V21L16 26L6 21V11L16 6Z" stroke="#C9A84C" stroke-width="2" fill="none"/><path d="M14 16L15.5 17.5L18.5 14.5" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="sidebar__brand-text">OfferVault</span>
+        </a>
+      </div>
+      <div class="sidebar__user">
+        <div class="sidebar__avatar" data-user-avatar aria-hidden="true">H</div>
+        <div class="sidebar__user-info">
+          <span class="sidebar__user-name" data-user-name>HR User</span>
+          <span class="sidebar__user-role badge badge-hr">HR Professional</span>
+        </div>
+      </div>
+      <ul class="sidebar__nav" role="list">
+        <li><a href="dashboard.html" class="sidebar__link sidebar__link--active" aria-current="page">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm88-8H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Zm-96,96H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96,0H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,200,144Z" opacity="0.2"/><path d="M200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48ZM104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Z"/></svg>
+          Dashboard
+        </a></li>
+        <li><a href="#issue-offer" class="sidebar__link">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" opacity="0.2"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg>
+          Issue Offer Letter
+        </a></li>
+        <li><a href="#all-offers" class="sidebar__link">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,72V184a8,8,0,0,1-8,8H176V104L136,64H80V40a8,8,0,0,1,8-8h80Z" opacity="0.2"/><path d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"/></svg>
+          All Offers
+        </a></li>
+        <li><a href="#naitei-scanner" class="sidebar__link">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M176,80v96H80V80Z" opacity="0.2"/><path d="M224,40V80a8,8,0,0,1-16,0V48H176a8,8,0,0,1,0-16h40A8,8,0,0,1,224,40ZM80,208H48V176a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H80a8,8,0,0,0,0-16Zm136-40a8,8,0,0,0-8,8v32H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V176A8,8,0,0,0,216,168ZM40,88a8,8,0,0,0,8-8V48H80a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V80A8,8,0,0,0,40,88ZM80,72h96a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V80A8,8,0,0,1,80,72Zm8,96h80V88H88Z"/></svg>
+          Offer Gap Scanner
+        </a></li>
+        <li><a href="../pages/blacklist.html" class="sidebar__link">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity="0.2"/><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></svg>
+          Scam Alerts
+        </a></li>
+        <li><a href="../pages/transparency.html" class="sidebar__link">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,40V208H152V40Z" opacity="0.2"/><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
+          Public Stats
+        </a></li>
+      </ul>
+      <div class="sidebar__footer">
+        <button class="sidebar__link" id="settings-open-btn" aria-expanded="false" aria-controls="settings-panel">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,80a24,24,0,1,1-24-24A24,24,0,0,1,128,80Zm40,72a24,24,0,1,0,24,24A24,24,0,0,0,168,152Z" opacity="0.2"/><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg>
+          Display &amp; Accessibility
+        </button>
+        <button class="sidebar__link sidebar__link--danger" id="logout-btn">
+          <svg class="ph" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,56V200a16,16,0,0,1-16,16H48V40H208A16,16,0,0,1,224,56Z" opacity="0.2"/><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></svg>
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">HR Dashboard</h1>
+          <p class="page-subtitle">Issue, track and verify offer letters with ORN registration.</p>
+        </div>
+        <button class="btn btn-primary" id="open-issue-modal-btn">
+          <svg class="ph" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" opacity="0.2"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></svg>
+          Issue Offer Letter
+        </button>
+      </header>
+
+      <div id="hr-verify-status" class="hrv-banner" role="status"></div>
+
+      <!-- Stats -->
+      <div class="stats-row" aria-label="HR offer statistics">
+        <div class="stat-card" data-reveal>
+          <div class="stat-card__icon stat-card__icon--blue" aria-hidden="true"><svg class="ph" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M223.69,42.18l-58.22,192a8,8,0,0,1-14.92,1.25L108,148,20.58,105.45a8,8,0,0,1,1.25-14.92l192-58.22A8,8,0,0,1,223.69,42.18Z" opacity="0.2"/><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg></div>
+          <div class="stat-card__body"><span class="stat-card__label">Offers Issued</span><span class="stat-card__value" id="stat-issued">0</span></div>
+        </div>
+        <div class="stat-card" data-reveal>
+          <div class="stat-card__icon stat-card__icon--green" aria-hidden="true"><svg class="ph" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg></div>
+          <div class="stat-card__body"><span class="stat-card__label">Accepted</span><span class="stat-card__value" id="stat-accepted">0</span></div>
+        </div>
+        <div class="stat-card" data-reveal>
+          <div class="stat-card__icon stat-card__icon--amber" aria-hidden="true"><svg class="ph" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M188.82,82,128,128,67.2,82.4A8,8,0,0,1,64,76V40a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8V75.64A8,8,0,0,1,188.82,82ZM64,180v36a8,8,0,0,0,8,8H184a8,8,0,0,0,8-8V180.36a8,8,0,0,0-3.18-6.38L128,128,67.2,173.6A8,8,0,0,0,64,180Z" opacity="0.2"/><path d="M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.59A16.09,16.09,0,0,0,200,75.64ZM184,216H72V180l56-42,56,42.35Zm0-140.36L128,118,72,76V40H184Z"/></svg></div>
+          <div class="stat-card__body"><span class="stat-card__label">Pending</span><span class="stat-card__value" id="stat-pending">0</span></div>
+        </div>
+        <div class="stat-card" data-reveal>
+          <div class="stat-card__icon stat-card__icon--red" aria-hidden="true"><svg class="ph" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg></div>
+          <div class="stat-card__body"><span class="stat-card__label">Revoked</span><span class="stat-card__value" id="stat-revoked">0</span></div>
+        </div>
+      </div>
+
+      <!-- Issue Offer (anchor section) -->
+      <section id="issue-offer" class="section-card" aria-labelledby="issue-heading" data-reveal>
+        <div class="section-card__header">
+          <h2 id="issue-heading" class="section-card__title">Issue New Offer Letter</h2>
+        </div>
+        <form id="issue-offer-form" novalidate>
+          <div class="form-grid form-grid--2col">
+            <div class="form-group">
+              <label for="candidate-email" class="form-label">Candidate Email *</label>
+              <input type="email" id="candidate-email" class="form-input" required placeholder="candidate@example.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="candidate-name" class="form-label">Candidate Full Name *</label>
+              <input type="text" id="candidate-name" class="form-input" required placeholder="Rajesh Kumar">
+            </div>
+            <div class="form-group">
+              <label for="role-title" class="form-label">Role / Designation *</label>
+              <input type="text" id="role-title" class="form-input" required placeholder="Software Engineer">
+            </div>
+            <div class="form-group">
+              <label for="department" class="form-label">Department</label>
+              <input type="text" id="department" class="form-input" placeholder="Engineering">
+            </div>
+            <div class="form-group">
+              <label for="ctc-lpa" class="form-label">CTC (LPA) *</label>
+              <input type="number" id="ctc-lpa" class="form-input" required min="1" max="500" step="0.5" placeholder="12">
+            </div>
+            <div class="form-group">
+              <label for="joining-date" class="form-label">Expected Joining Date *</label>
+              <input type="date" id="joining-date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="probation-months" class="form-label">Probation Period (months)</label>
+              <input type="number" id="probation-months" class="form-input" min="0" max="24" value="6">
+            </div>
+            <div class="form-group">
+              <label for="work-location" class="form-label">Work Location</label>
+              <input type="text" id="work-location" class="form-input" placeholder="Bengaluru, Karnataka">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="offer-notes" class="form-label">Additional Notes</label>
+            <textarea id="offer-notes" class="form-textarea" rows="3" placeholder="Variable pay, joining bonus details…"></textarea>
+          </div>
+          <div class="form-group">
+            <fieldset>
+              <legend class="form-label">Offer Pre-Scan</legend>
+              <label class="form-check">
+                <input type="checkbox" id="has-joining-bonus" class="form-check-input">
+                <span>Joining Bonus included (may have clawback)</span>
+              </label>
+              <label class="form-check">
+                <input type="checkbox" id="has-variable-pay" class="form-check-input">
+                <span>Variable Pay component (may cause discrepancy)</span>
+              </label>
+            </fieldset>
+          </div>
+          <div id="naitei-preview" class="naitei-preview" hidden aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="pre-scan-btn">Re-check risk flags</button>
+            <button type="submit" class="btn btn-primary">Generate ORN &amp; Issue</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- All Offers Table -->
+      <section id="all-offers" class="section-card" aria-labelledby="all-offers-heading">
+        <div class="section-card__header">
+          <h2 id="all-offers-heading" class="section-card__title">All Issued Offers</h2>
+          <div class="section-card__actions">
+            <input type="search" class="form-input form-input--sm" id="offer-search" placeholder="Search…" aria-label="Search offers">
+          </div>
+        </div>
+        <div class="table-responsive" tabindex="0">
+          <table class="table" aria-label="Issued offer letters">
+            <thead>
+              <tr>
+                <th scope="col">ORN</th>
+                <th scope="col">Candidate</th>
+                <th scope="col">Role</th>
+                <th scope="col">CTC Band</th>
+                <th scope="col">Joining Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Offer Gap</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="offers-tbody"></tbody>
+          </table>
+        </div>
+        <div id="offers-empty" hidden class="empty-state" role="status">
+          <p>No offers issued yet. Use the form above to issue the first one.</p>
+        </div>
+      </section>
+
+      <!-- Offer Gap Scanner -->
+      <section id="naitei-scanner" class="section-card" aria-labelledby="naitei-heading" data-reveal>
+        <div class="section-card__header">
+          <h2 id="naitei-heading" class="section-card__title">Offer Gap Scanner</h2>
+          <span class="badge badge-info">Offer Gap Model</span>
+        </div>
+        <p class="section-desc">Paste written offer terms to scan for gaps between the informal Offer Gap and binding written contract.</p>
+        <div class="form-group">
+          <label for="naitei-text" class="form-label">Paste Offer / Contract Text</label>
+          <textarea id="naitei-text" class="form-textarea" rows="6" placeholder="Paste offer letter or contract text here…"></textarea>
+          <span class="form-hint auto-hint"><svg class="ico ico--zap" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M96,240l16-80L48,136,160,16,144,96l64,24Z" opacity="0.2"/><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg> Runs automatically as you type or paste — no button needed.</span>
+        </div>
+        <button class="btn btn-primary" id="run-naitei-btn">Scan now</button>
+        <div id="naitei-results" class="naitei-results" aria-live="polite"></div>
+      </section>
+      <!-- ov:dashfooter -->
+  <footer class="sa-dash-footer" aria-label="Dashboard footer">
+        <nav class="sa-dash-footer__links" aria-label="Footer">
+          <a href="../index.html"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z" opacity="0.2"/><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg> Home</a>
+          <a href="../pages/verification.html"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.65,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.65-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" opacity="0.2"/><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></svg> Check an Offer</a>
+          <a href="../pages/a11y-lens.html"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg> A11y Lens</a>
+          <a href="../pages/blacklist.html"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity="0.2"/><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></svg> Scam Alerts</a>
+          <a href="../pages/privacy.html"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,88H48a8,8,0,0,0-8,8V208a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V96A8,8,0,0,0,208,88Zm-80,72a20,20,0,1,1,20-20A20,20,0,0,1,128,160Z" opacity="0.2"/><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-80-96a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Z"/></svg> Privacy &amp; Data</a>
+          <a href="../pages/contact.html"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128A96,96,0,0,1,79.93,211.11h0L42.54,223.58a8,8,0,0,1-10.12-10.12l12.47-37.39h0A96,96,0,1,1,224,128Z" opacity="0.2"/><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-4-1.08,7.85,7.85,0,0,0-2.53.42L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Zm12-88a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm-44,0a12,12,0,1,1-12-12A12,12,0,0,1,96,128Zm88,0a12,12,0,1,1-12-12A12,12,0,0,1,184,128Z"/></svg> Contact</a>
+        </nav>
+        <p class="sa-dash-footer__meta">© 2026 OfferVault · <a href="https://github.com/G-Jayakiruthika/Offer_Vault/blob/main/SECURITY.md" rel="noopener">Security</a></p>
+      </footer>
+  <!-- /ov:dashfooter -->
+    </main>
+  </div>
+
+  <script defer src="../js/min/state.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/hr-verify.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/auth.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/verification.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/consent.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/ui.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/accessibility.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/api.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/pages/hr-dashboard.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/nav.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/agents.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/chatbot.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/reveal.min.js?v=dc9dfddd3d"></script>
+</body>
+</html>

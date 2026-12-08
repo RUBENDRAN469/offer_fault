@@ -1,0 +1,5 @@
+Contact: https://github.com/G-Jayakiruthika/Offer_Vault/security/advisories/new
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: en, ta, hi
+Canonical: https://offervault-theta.vercel.app/.well-known/security.txt
+Policy: https://github.com/G-Jayakiruthika/Offer_Vault/blob/main/SECURITY.md

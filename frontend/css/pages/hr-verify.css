@@ -1,0 +1,54 @@
+/* HR (recruiter) verification — dashboards, Check an Offer, sign-up */
+/* ── 20. HR (recruiter) verification ─────────────────────────────────────── */
+.hrv-list { display: grid; gap: 1rem; }
+.hrv-card { border: 1px solid var(--border-color); border-left: 4px solid #b45309; border-radius: 12px; padding: 1rem 1.25rem; background: var(--bg-surface); }
+.hrv-card--verified { border-left-color: #0f4c5c; }
+.hrv-card--rejected { border-left-color: #b91c1c; }
+.hrv-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.hrv-card__name { font-size: 1.05rem; margin: 0; }
+.hrv-card__meta { margin: 0.15rem 0 0; color: var(--text-muted); font-size: 0.875rem; }
+.hrv-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.hrv-chip--verified { background: #0f4c5c; color: #f7d7b8; }
+.hrv-chip--pending { background: #fef3c7; color: #7c3a0b; }
+.hrv-chip--rejected, .hrv-chip--unknown { background: #fee2e2; color: #991b1b; }
+.hrv-chip--verified::before { content: "✓"; }
+.hrv-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.5rem 1rem; margin: 0.9rem 0; }
+.hrv-facts dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.hrv-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.hrv-risk--low { color: #0b6b3a; } .hrv-risk--medium { color: #9a4f1c; } .hrv-risk--high { color: #b91c1c; }
+.hrv-checks { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.hrv-checks li { display: grid; grid-template-columns: 1.5rem minmax(0, 14rem) 1fr; gap: 0.5rem; align-items: baseline; font-size: 0.875rem; }
+.hrv-checks__mark { font-weight: 800; text-align: center; }
+.hrv-checks .is-ok .hrv-checks__mark { color: #0b6b3a; }
+.hrv-checks .is-bad .hrv-checks__mark { color: #b91c1c; }
+.hrv-checks .is-na .hrv-checks__mark { color: var(--text-muted); }
+.hrv-checks__label { font-weight: 600; }
+.hrv-checks__detail { color: var(--text-secondary); overflow-wrap: anywhere; }
+.hrv-rec, .hrv-decided { margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--text-secondary); }
+.hrv-rec { font-weight: 600; }
+.hrv-actions { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.85rem; flex-wrap: wrap; }
+.hrv-actions .hrv-note { flex: 1 1 16rem; min-width: 0; padding: 0.5rem 0.75rem; }
+.hrv-reject { color: #991b1b; border-color: #fca5a5; }
+.hrv-banner { margin: 1.25rem 2rem 0; padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid #f5c48a; background: #fff8ef; }
+.hrv-banner:empty { display: none; }
+.hrv-banner--verified { border-color: #9fd3dc; background: #eef8fa; }
+.hrv-banner--rejected { border-color: #fca5a5; background: #fef2f2; }
+.hrv-banner__title { margin: 0 0 0.4rem; }
+.hrv-banner p { margin: 0.25rem 0; }
+.hrv-locked { opacity: 0.55; }
+.hrv-fields { border: 1px dashed var(--border-strong); border-radius: 12px; padding: 0.9rem 1rem 0.2rem; margin: 0 0 1rem; }
+.hrv-fields legend { padding: 0 0.35rem; font-weight: 700; }
+.hrv-warn { color: #991b1b; font-weight: 600; margin-top: 0.5rem; }
+[data-theme="dark"] .hrv-banner { background: rgba(247,215,184,0.08); }
+[data-theme="dark"] .hrv-banner--verified { background: rgba(159,211,220,0.08); }
+[data-theme="dark"] .hrv-checks .is-ok .hrv-checks__mark, [data-theme="dark"] .hrv-risk--low { color: #9fd3dc; }
+@media (max-width: 640px) {
+  .hrv-banner { margin: 1rem 1rem 0; }
+  .hrv-checks li { grid-template-columns: 1.5rem 1fr; }
+  .hrv-checks__detail { grid-column: 2; }
+}
+[data-theme="dark"] .hrv-risk--high, [data-theme="dark"] .hrv-warn { color: #fca5a5; }
+[data-theme="dark"] .hrv-risk--medium { color: #fcd34d; }
+[data-theme="dark"] .hrv-reject { color: #fca5a5; border-color: #7f1d1d; }
+[data-theme="dark"] .hrv-chip--pending { background: #4a3410; color: #fde68a; }
+[data-theme="dark"] .hrv-chip--rejected, [data-theme="dark"] .hrv-chip--unknown { background: #4c1515; color: #fecaca; }

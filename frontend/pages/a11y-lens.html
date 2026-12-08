@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A11y Lens: paste a URL or upload HTML and CSS to preview your site as people with protanopia, deuteranopia, tritanopia, cataracts or dyslexia see it, and get an auto-fixed contrast-safe CSS palette.">
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" media="print" data-async-css>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"></noscript>
+  <title>A11y Lens — see your site through other eyes | OfferVault</title>
+  <link rel="stylesheet" href="../css/core.min.css?v=dc9dfddd3d">
+  <link rel="stylesheet" href="../css/theme.min.css?v=dc9dfddd3d">
+  <link rel="stylesheet" href="../css/saas.min.css?v=dc9dfddd3d">
+  <link rel="stylesheet" href="../css/pages/fx.min.css?v=dc9dfddd3d" media="print" data-async-css>
+  <script src="../js/min/display.min.js?v=dc9dfddd3d"></script>
+</head><body>
+  <div class="ov-preloader" id="ov-preloader" aria-hidden="true"><span class="ov-preloader__bar"></span></div>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <div id="toast-container" class="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- ov:header -->
+  <div class="sa-persona" role="region" aria-label="Try the live demo">
+    <div class="sa-persona__inner">
+      <span class="sa-persona__label"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z" opacity="0.2"/><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg> Try it in one click as</span>
+      <a class="sa-persona__pill" href="demo.html?role=candidate&amp;go=1">Candidate <span>Arjun</span></a>
+      <a class="sa-persona__pill" href="demo.html?role=hr&amp;go=1">HR <span>Priya</span></a>
+      <a class="sa-persona__pill" href="demo.html?role=company&amp;go=1">Company <span>TechCorp</span></a>
+      <a class="sa-persona__pill" href="demo.html?role=admin&amp;go=1">Admin <span>Platform</span></a>
+      <span class="sa-persona__note">No sign-up · password <code>demo123</code></span>
+    </div>
+  </div>
+  <header class="sa-header" id="sa-header">
+    <nav class="navbar sa-nav" aria-label="Main navigation">
+      <div class="navbar__inner">
+        <a href="../index.html" class="navbar__logo">
+          <span class="navbar__logo-mark" aria-hidden="true">OV</span>
+          <span class="navbar__logo-text">OfferVault</span>
+        </a>
+
+        <button class="navbar__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="navbar__toggle-bar"></span>
+          <span class="navbar__toggle-bar"></span>
+          <span class="navbar__toggle-bar"></span>
+        </button>
+
+        <ul class="navbar__menu navbar__links" id="nav-menu">
+          <li><a href="../index.html" class="navbar__link" data-nav="index">Home</a></li>
+          <li><a href="about.html" class="navbar__link" data-nav="about">About</a></li>
+          <li><a href="services.html" class="navbar__link" data-nav="services">Services</a></li>
+          <li><a href="pricing.html" class="navbar__link" data-nav="pricing">Prices</a></li>
+          <li class="nav-dd">
+            <button type="button" class="navbar__link nav-dd__btn active" id="nav-pages-btn" aria-expanded="false" aria-controls="nav-pages">Pages <svg class="ph nav-dd__caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,96l-80,80L48,96Z" opacity="0.2"/><path d="M215.39,92.94A8,8,0,0,0,208,88H48a8,8,0,0,0-5.66,13.66l80,80a8,8,0,0,0,11.32,0l80-80A8,8,0,0,0,215.39,92.94ZM128,164.69,67.31,104H188.69Z"/></svg></button>
+            <ul class="nav-dd__menu" id="nav-pages" aria-label="All pages">
+            <li><a href="verification.html" class="nav-dd__link" data-nav="verification"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.65,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.65-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" opacity="0.2"/><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></svg><span><span class="nav-dd__title">Check an Offer</span><span class="nav-dd__desc">ORN, fingerprint &amp; risk scan</span></span></a></li>
+            <li><a href="a11y-lens.html" class="nav-dd__link active" data-nav="a11y-lens" aria-current="page"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg><span><span class="nav-dd__title">A11y Lens</span><span class="nav-dd__desc">See your site through other eyes</span></span></a></li>
+            <li><a href="agents.html" class="nav-dd__link" data-nav="agents"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,56H56A24,24,0,0,0,32,80V192a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V80A24,24,0,0,0,200,56ZM164,184H92a20,20,0,0,1,0-40h72a20,20,0,0,1,0,40Z" opacity="0.2"/><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Zm4,28H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24Z"/></svg><span><span class="nav-dd__title">AI Agents</span><span class="nav-dd__desc">Explainable checks, you decide</span></span></a></li>
+            <li><a href="blacklist.html" class="nav-dd__link" data-nav="blacklist"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity="0.2"/><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></svg><span><span class="nav-dd__title">Scam Alerts</span><span class="nav-dd__desc">Confirmed fake-offer companies</span></span></a></li>
+            <li><a href="transparency.html" class="nav-dd__link" data-nav="transparency"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,40V208H152V40Z" opacity="0.2"/><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg><span><span class="nav-dd__title">Public Stats</span><span class="nav-dd__desc">Anonymous platform numbers</span></span></a></li>
+            <li><a href="demo.html" class="nav-dd__link" data-nav="demo"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32ZM108,168V88l64,40Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48.24-94.78-64-40A8,8,0,0,0,100,88v80a8,8,0,0,0,12.24,6.78l64-40a8,8,0,0,0,0-13.56ZM116,153.57V102.43L156.91,128Z"/></svg><span><span class="nav-dd__title">Try Demo</span><span class="nav-dd__desc">One-click role dashboards</span></span></a></li>
+            <li><a href="privacy.html" class="nav-dd__link" data-nav="privacy"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,88H48a8,8,0,0,0-8,8V208a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V96A8,8,0,0,0,208,88Zm-80,72a20,20,0,1,1,20-20A20,20,0,0,1,128,160Z" opacity="0.2"/><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-80-96a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Z"/></svg><span><span class="nav-dd__title">Privacy &amp; Data</span><span class="nav-dd__desc">Consent, export, erasure</span></span></a></li>
+            <li><a href="login.html" class="nav-dd__link" data-nav="login"><svg class="ph nav-dd__ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,40V216H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40Z" opacity="0.2"/><path d="M141.66,133.66l-40,40a8,8,0,0,1-11.32-11.32L116.69,136H24a8,8,0,0,1,0-16h92.69L90.34,93.66a8,8,0,0,1,11.32-11.32l40,40A8,8,0,0,1,141.66,133.66ZM200,32H136a8,8,0,0,0,0,16h56V208H136a8,8,0,0,0,0,16h64a8,8,0,0,0,8-8V40A8,8,0,0,0,200,32Z"/></svg><span><span class="nav-dd__title">Sign In</span><span class="nav-dd__desc">Candidate, HR, company, admin</span></span></a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html" class="navbar__link" data-nav="contact">Contact</a></li>
+          <li class="navbar__menu-cta"><a href="login.html" class="btn-line navbar__signin" data-nav-signin>Sign In</a><a href="demo.html" class="btn-neon">Get a Demo</a></li>
+        </ul>
+
+        <div class="navbar__actions">
+          <button id="theme-toggle" type="button" class="btn btn--ghost btn--icon" aria-label="Toggle dark mode"><svg class="ico ico--sun ico-when-dark" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg class="ico ico--moon ico-when-light" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity="0.2"/><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button>
+          <button id="font-size-toggle" type="button" class="btn btn--ghost btn--sm" aria-label="A+ text size">A+</button>
+          <a href="login.html" class="btn-line navbar__signin" id="nav-signin" data-nav-signin>Sign In</a>
+          <a href="demo.html" class="btn-neon navbar__demo">Get a Demo</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- /ov:header -->
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="lens-title">
+      <div class="sa-deco sa-circle page-hero__circle" data-parallax="0.3" aria-hidden="true"></div>
+      <div class="page-hero__content">
+        <nav class="sa-crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">A11y Lens</li></ol></nav>
+        <span class="page-hero__eyebrow">A11y Lens · Accessibility lab</span>
+        <h1 id="lens-title" class="page-hero__title">See your site <span class="sa-hl">through other eyes</span>.</h1>
+        <p class="page-hero__desc">Paste a URL or your HTML and CSS. A11y Lens shows a live side-by-side preview as people with colour blindness, cataracts or dyslexia see it, scores every text colour, and writes the exact fixed CSS palette.</p>
+        
+      </div>
+    </section>
+
+    <section class="sa-section" aria-labelledby="lens-tool-title">
+      <div class="sa-container">
+        <h2 id="lens-tool-title" class="sr-only">Scan a website</h2>
+        <div class="lens-tool">
+          <div class="lens-tabs" role="tablist" aria-label="What to scan">
+            <button type="button" role="tab" id="lens-tab-url" aria-controls="lens-panel-url" aria-selected="true"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M213.09,172.48a96,96,0,0,1-80.41,51.41l3.17-16.44a8,8,0,0,0-2-6.95l-19.74-20.33a8,8,0,0,1-1.44-8.69l13.7-30.74a8,8,0,0,1,8.38-4.67l22.82,3.08a8.11,8.11,0,0,1,3.12,1.11ZM116.71,95,129,88.24a7.46,7.46,0,0,0,1.5-1.07l26.91-24.33A8,8,0,0,0,159,53l-10.5-18.81A96.62,96.62,0,0,0,128,32,95.61,95.61,0,0,0,67.78,53.23L56,81.08A8,8,0,0,0,55.88,87l11.5,30.67a8,8,0,0,0,5.81,5l2.69.58L89.2,100a8,8,0,0,1,6.94-4h16.71A7.9,7.9,0,0,0,116.71,95Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.62,87.62,0,0,1-6.4,32.94l-44.7-27.49a15.92,15.92,0,0,0-6.24-2.23l-22.82-3.08a16.11,16.11,0,0,0-16,7.86h-8.72l-3.8-7.86a15.91,15.91,0,0,0-11-8.67l-8-1.73L96.14,104h16.71a16.06,16.06,0,0,0,7.73-2l12.25-6.76a16.62,16.62,0,0,0,3-2.14l26.91-24.34A15.93,15.93,0,0,0,166,49.1l-.36-.65A88.11,88.11,0,0,1,216,128ZM143.31,41.34,152,56.9,125.09,81.24,112.85,88H96.14a16,16,0,0,0-13.88,8l-8.73,15.23L63.38,84.19,74.32,58.32a87.87,87.87,0,0,1,69-17ZM40,128a87.53,87.53,0,0,1,8.54-37.8l11.34,30.27a16,16,0,0,0,11.62,10l21.43,4.61L96.74,143a16.09,16.09,0,0,0,14.4,9h1.48l-7.23,16.23a16,16,0,0,0,2.86,17.37l.14.14L128,205.94l-1.94,10A88.11,88.11,0,0,1,40,128Zm102.58,86.78,1.13-5.81a16.09,16.09,0,0,0-4-13.9,1.85,1.85,0,0,1-.14-.14L120,174.74,133.7,144l22.82,3.08,45.72,28.12A88.18,88.18,0,0,1,142.58,214.78Z"/></svg> Website URL</button>
+            <button type="button" role="tab" id="lens-tab-code" aria-controls="lens-panel-code" aria-selected="false" tabindex="-1"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240,128l-48,40H64L16,128,64,88H192Z" opacity="0.2"/><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Paste or upload HTML &amp; CSS</button>
+          </div>
+
+          <div class="lens-panel" id="lens-panel-url" role="tabpanel" aria-labelledby="lens-tab-url">
+            <form id="lens-url-form" class="lens-row" novalidate>
+              <div class="lens-field">
+                <label for="lens-url">Website address</label>
+                <input id="lens-url" name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" required maxlength="2048">
+              </div>
+              <button type="submit" class="btn-teal">Scan site <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></button>
+            </form>
+            <p class="lens-hint">Public pages only: private and local network addresses are blocked. Pasting a full address starts the scan.</p>
+          </div>
+
+          <div class="lens-panel" id="lens-panel-code" role="tabpanel" aria-labelledby="lens-tab-code" hidden>
+            <div class="lens-grid2">
+              <div class="lens-field"><label for="lens-html">HTML</label><textarea id="lens-html" spellcheck="false" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;&lt;p class=&quot;muted&quot;&gt;Light grey text…&lt;/p&gt;" data-lenis-prevent></textarea></div>
+              <div class="lens-field"><label for="lens-css">CSS</label><textarea id="lens-css" spellcheck="false" placeholder=".muted { color: #aaa; }" data-lenis-prevent></textarea></div>
+            </div>
+            <div class="lens-actions">
+              <label class="btn-line" for="lens-files"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208H40V48A16,16,0,0,1,56,32H200A16,16,0,0,1,216,48Z" opacity="0.2"/><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></svg> Upload .html / .css</label>
+              <input id="lens-files" class="sr-only" type="file" accept=".html,.htm,.css,text/html,text/css" multiple>
+              <button type="button" class="btn-line" id="lens-sample">Load a sample with problems</button>
+              <button type="button" class="btn-teal" id="lens-run">Scan code</button>
+            </div>
+            <p class="lens-hint"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M96,240l16-80L48,136,160,16,144,96l64,24Z" opacity="0.2"/><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg> Scans automatically as you type or paste — no button needed.</p>
+          </div>
+          <p class="lens-status" id="lens-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="lens-modes" role="group" aria-label="Vision simulation for the right-hand preview">
+          <button type="button" data-mode="none" aria-pressed="false">Normal vision</button>
+          <button type="button" data-mode="protanopia" aria-pressed="false">Protanopia</button>
+          <button type="button" data-mode="deuteranopia" aria-pressed="true">Deuteranopia</button>
+          <button type="button" data-mode="tritanopia" aria-pressed="false">Tritanopia</button>
+          <button type="button" data-mode="cataracts" aria-pressed="false">Cataracts</button>
+          <button type="button" data-mode="dyslexia" aria-pressed="false">Dyslexia</button>
+        </div>
+
+        <div class="lens-split">
+          <div class="lens-pane">
+            <div class="lens-pane__bar"><span>Original</span><span>As designed</span></div>
+            <p class="lens-empty" id="lens-empty-a">Your page appears here after a scan.</p>
+            <iframe class="lens-frame" id="lens-frame-original" name="lens-original" title="Original preview of the scanned page" sandbox="" referrerpolicy="no-referrer" hidden></iframe>
+          </div>
+          <div class="lens-pane">
+            <div class="lens-pane__bar"><span>Simulated</span><span id="lens-mode-label">Deuteranopia</span></div>
+            <p class="lens-empty" id="lens-empty-b">The simulated view appears here.</p>
+            <iframe class="lens-frame" id="lens-frame-sim" name="lens-sim" title="Simulated preview of the scanned page" sandbox="" referrerpolicy="no-referrer" hidden></iframe>
+          </div>
+        </div>
+      <form id="lens-form-original" hidden method="post" action="../api/a11y/preview" target="lens-original" aria-hidden="true">
+        <input type="hidden" name="url"><input type="hidden" name="html"><input type="hidden" name="css"><input type="hidden" name="mode">
+      </form>
+      <form id="lens-form-sim" hidden method="post" action="../api/a11y/preview" target="lens-sim" aria-hidden="true">
+        <input type="hidden" name="url"><input type="hidden" name="html"><input type="hidden" name="css"><input type="hidden" name="mode">
+      </form>
+
+        <div class="lens-results" id="lens-results" hidden>
+          <div class="lens-score" aria-live="polite">
+            <svg class="lens-gauge" viewBox="0 0 160 160" role="img" aria-labelledby="lens-score-label">
+              <title id="lens-score-label">Accessibility colour score</title>
+              <circle class="lens-gauge__track" cx="80" cy="80" r="64"/>
+              <circle class="lens-gauge__val" id="lens-gauge-val" cx="80" cy="80" r="64" stroke-dasharray="402.12" stroke-dashoffset="402.12"/>
+              <text x="80" y="92" text-anchor="middle" id="lens-score-num">–</text>
+            </svg>
+            <p class="lens-score__grade" id="lens-grade"></p>
+            <p class="lens-score__meta" id="lens-meta"></p>
+          </div>
+          <div>
+            <h3 class="sa-title sa-title--sm">Every text colour, graded</h3>
+            <p class="lens-hint">Ratios below 4.5:1 fail WCAG 2.1 AA for normal text. Each pair is also checked as people with colour blindness see it.</p>
+            <div class="lens-table-wrap" tabindex="0" role="region" aria-label="Colour pairs table">
+              <table class="lens-table">
+                <caption class="sr-only">Contrast of each text and background colour pair</caption>
+                <thead><tr><th scope="col">Selector</th><th scope="col">Text</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">AA</th><th scope="col">Protan</th><th scope="col">Deutan</th><th scope="col">Tritan</th></tr></thead>
+                <tbody id="lens-table"></tbody>
+              </table>
+            </div>
+            <h3 class="sa-title sa-title--sm lens-fix-title">Auto-fixed contrast palette</h3>
+            <p class="lens-hint" id="lens-fix-note"></p>
+            <div class="lens-palette" id="lens-palette"></div>
+            <pre class="lens-code" id="lens-css-out" tabindex="0" aria-label="Generated CSS"></pre>
+            <div class="lens-actions">
+              <button type="button" class="btn-teal" id="lens-copy"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,40V168H168V88H88V40Z" opacity="0.2"/><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg> Copy CSS</button>
+              <button type="button" class="btn-line" id="lens-download"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208H40V48A16,16,0,0,1,56,32H200A16,16,0,0,1,216,48Z" opacity="0.2"/><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg> Download .css</button>
+              <div class="lens-field lens-save"><label for="lens-pal-name" class="sr-only">Palette name</label><input id="lens-pal-name" type="text" maxlength="60" placeholder="Palette name, e.g. Careers site v2"></div>
+              <button type="button" class="btn-neon" id="lens-save"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,83.31V208a8,8,0,0,1-8,8H176V152a8,8,0,0,0-8-8H88a8,8,0,0,0-8,8v64H48a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H172.69a8,8,0,0,1,5.65,2.34l35.32,35.32A8,8,0,0,1,216,83.31Z" opacity="0.2"/><path d="M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z"/></svg> Save palette</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lens-cols">
+          <section aria-labelledby="lens-scans-title">
+            <h2 id="lens-scans-title" class="sa-title sa-title--sm">Recent scans</h2>
+            <ul class="lens-list" id="lens-scans"><li>No scans yet.</li></ul>
+          </section>
+          <section aria-labelledby="lens-pals-title">
+            <h2 id="lens-pals-title" class="sa-title sa-title--sm">Saved colour-safe palettes</h2>
+            <ul class="lens-list" id="lens-palettes"><li>No saved palettes yet.</li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-section sa-section--soft" aria-labelledby="views-title">
+      <div class="sa-container">
+        <div class="sa-center">
+          <span class="sa-eyebrow">What each view shows</span>
+          <h2 id="views-title" class="sa-title">Five ways people <span class="sa-hl">read your page</span></h2>
+          <p class="sa-lead">Colour-blindness views use the Machado (2009) model. Cataracts and dyslexia views are approximations to build empathy, not medical tools.</p>
+        </div>
+        <div class="sa-cards sa-cards--5" data-stagger>
+          <article class="sa-card"><span class="sa-card__icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg></span><h3 class="sa-card__title">Protanopia</h3><p class="sa-card__text">No working red cones (about 1% of men). Reds look dark and muddy and blur into greens and browns.</p></article>
+          <article class="sa-card"><span class="sa-card__icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg></span><h3 class="sa-card__title">Deuteranopia</h3><p class="sa-card__text">No working green cones, the most common colour blindness. Red and green look like the same yellow-brown.</p></article>
+          <article class="sa-card"><span class="sa-card__icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg></span><h3 class="sa-card__title">Tritanopia</h3><p class="sa-card__text">Rare blue-yellow colour blindness. Blues turn teal and yellows turn pink or grey.</p></article>
+          <article class="sa-card"><span class="sa-card__icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,144a80,80,0,0,1-80,80V16S208,72,208,144Z" opacity="0.2"/><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM56,144c0-50,42.26-92.71,64-111.4V215.54A72.08,72.08,0,0,1,56,144Zm80,71.54V32.6C157.74,51.29,200,94,200,144A72.08,72.08,0,0,1,136,215.54Z"/></svg></span><h3 class="sa-card__title">Cataracts</h3><p class="sa-card__text">A cloudy lens: everything is blurred, lower in contrast and tinted yellow. Faint text disappears first.</p></article>
+          <article class="sa-card"><span class="sa-card__icon"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232,164c0,15.46-14.33,28-32,28s-32-12.54-32-28,14.33-28,32-28S232,148.54,232,164ZM34.82,152h90.36L80,56Z" opacity="0.2"/><path d="M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z"/></svg></span><h3 class="sa-card__title">Dyslexia</h3><p class="sa-card__text">Letters seem to swap and jump inside words. Shows why clear fonts, short lines and spacing matter.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ov:footer -->
+  <footer class="footer site-footer sa-footer" aria-label="Site footer">
+    <div class="sa-footer__wave" aria-hidden="true"></div>
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <span class="footer__logo-mark" aria-hidden="true">OV</span>
+          <span class="footer__logo-text">OfferVault</span>
+        </a>
+        <p class="footer__tagline">Verify every offer. Build hiring trust. India's offer-letter verification platform, with an accessibility lab for the websites behind it.</p>
+        <a class="btn-neon btn-neon--sm" href="demo.html">Get a Demo</a>
+      </div>
+      <nav class="footer__col" aria-labelledby="footer-h1">
+        <h2 id="footer-h1" class="footer__heading">Product</h2>
+        <ul class="footer__links">
+          <li><a href="verification.html">Check an Offer</a></li>
+          <li><a href="a11y-lens.html">A11y Lens</a></li>
+          <li><a href="agents.html">AI Agents</a></li>
+          <li><a href="blacklist.html">Scam Alerts &amp; Appeals</a></li>
+          <li><a href="transparency.html">Public Stats</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="footer-h2">
+        <h2 id="footer-h2" class="footer__heading">Company</h2>
+        <ul class="footer__links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html">Prices</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="demo.html">Live Demo</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="footer-h3">
+        <h2 id="footer-h3" class="footer__heading">Dashboards</h2>
+        <ul class="footer__links">
+          <li><a href="demo.html?role=candidate&amp;go=1">Candidate</a></li>
+          <li><a href="demo.html?role=hr&amp;go=1">HR</a></li>
+          <li><a href="demo.html?role=company&amp;go=1">Company</a></li>
+          <li><a href="demo.html?role=admin&amp;go=1">Admin</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="footer-h4">
+        <h2 id="footer-h4" class="footer__heading">Privacy &amp; Legal</h2>
+        <ul class="footer__links">
+          <li><a href="privacy.html">Privacy &amp; Data (DPDP)</a></li>
+          <li><a href="https://github.com/G-Jayakiruthika/Offer_Vault/blob/main/SECURITY.md" rel="noopener">Security Policy</a></li>
+          <li><a href="https://www.meity.gov.in/data-protection-framework" target="_blank" rel="noopener">DPDP Act 2023</a></li>
+          <li><a href="https://github.com/G-Jayakiruthika/Offer_Vault" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span class="footer__copy">© 2026 OfferVault</span>
+      <div class="footer__badges" aria-label="Standards">
+        <span class="footer__badge">WCAG 2.1 AA</span>
+        <span class="footer__badge">DPDP Ready</span>
+        <span class="footer__badge">SHA-256</span>
+        <span class="footer__badge">Argon2id</span>
+      </div>
+    </div>
+  </footer>
+  <!-- /ov:footer -->
+
+  <div id="aria-live-region" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+  <script defer src="../js/min/state.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/accessibility.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/ui.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/auth.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/a11y-lens-core.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/pages/a11y-lens.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/nav.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/agents.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/chatbot.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/min/site.min.js?v=dc9dfddd3d"></script>
+  <script defer src="../js/vendor/gsap.min.js"></script>
+  <script defer src="../js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../js/vendor/lenis.min.js"></script>
+  <script defer src="../js/min/motion.min.js?v=dc9dfddd3d"></script>
+</body>
+</html>

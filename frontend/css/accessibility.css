@@ -1,0 +1,351 @@
+/**
+ * OfferVault — Accessibility Styles
+ * Focus management, ARIA live regions, contrast overrides, font scaling
+ */
+
+/* =====================================================
+   FOCUS MANAGEMENT
+   ===================================================== */
+
+/* Visible focus ring for keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--brand-gold);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* Remove outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Focus ring on interactive elements */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--brand-gold);
+  outline-offset: 2px;
+}
+
+/* Skip to content */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  background: var(--brand-navy);
+  color: var(--brand-gold);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--border-radius-md);
+  z-index: 1000;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-to-content:focus {
+  top: var(--space-4);
+  outline: 3px solid var(--brand-gold);
+}
+
+/* =====================================================
+   ARIA ROLES / LIVE REGIONS
+   ===================================================== */
+
+/* Only the dedicated screen-reader region is visually hidden; visible results stay visible */
+[aria-live].sr-only {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Visible live region (toasts, inline alerts) */
+[aria-live].is-visible {
+  clip: auto;
+  clip-path: none;
+  height: auto;
+  overflow: visible;
+  position: relative;
+  white-space: normal;
+  width: auto;
+}
+
+/* Loading state */
+[aria-busy="true"] {
+  opacity: 0.65;
+  cursor: wait;
+  pointer-events: none;
+}
+
+/* Disabled state */
+[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Expanded / collapsed indicators */
+[aria-expanded="false"] .expand-icon { transform: rotate(0deg); }
+[aria-expanded="true"]  .expand-icon { transform: rotate(180deg); }
+.expand-icon {
+  transition: transform var(--transition-fast);
+  display: inline-block;
+}
+
+/* =====================================================
+   HIGH CONTRAST MODE
+   ===================================================== */
+[data-high-contrast="true"] {
+  --bg-primary: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-sunken: #050505;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E0E0E0;
+  --text-muted: #BDBDBD;
+  --border-color: #444444;
+  --border-strong: #FFFFFF;
+  --brand-gold: #FFD700;
+  --brand-gold-dark: #FFD700;
+  --brand-blue: #4FC3F7;
+}
+
+[data-high-contrast="true"] .btn-primary {
+  background: #FFD700;
+  color: #000000;
+  border: 2px solid #FFD700;
+}
+
+[data-high-contrast="true"] .badge,
+[data-high-contrast="true"] .alert {
+  border-width: 2px;
+}
+
+[data-high-contrast="true"] a {
+  text-decoration: underline;
+}
+
+/* System high contrast media query */
+@media (forced-colors: active) {
+  .btn { forced-color-adjust: none; }
+  .badge { border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; }
+}
+
+/* =====================================================
+   FONT SIZE SCALING
+   ===================================================== */
+[data-font-size="default"] { font-size: 16px; }
+[data-font-size="large"]   { font-size: 18px; }
+[data-font-size="larger"]  { font-size: 20px; }
+
+[data-font-size="large"] .hero__title   { font-size: clamp(2.8rem, 6vw, 5rem); }
+[data-font-size="larger"] .hero__title  { font-size: clamp(3rem, 7vw, 5.5rem); }
+
+[data-font-size="large"] th,
+[data-font-size="large"] td { font-size: var(--font-size-base); }
+
+/* =====================================================
+   REDUCED MOTION (also in animations.css)
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .float-card,
+  .hero__tag-dot,
+  .verified-glow {
+    animation: none;
+  }
+
+  .feature-card,
+  .card--elevated {
+    transition: none;
+  }
+
+  .navbar {
+    transition: none;
+  }
+}
+
+/* Honor user's data attribute (set from JS toggle) */
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* =====================================================
+   SCREEN READER UTILITIES
+   ===================================================== */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sr-only-focusable:focus {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+}
+
+/* =====================================================
+   KEYBOARD NAVIGATION INDICATORS
+   ===================================================== */
+
+/* Show focus path in sidebar */
+.sidebar__link:focus-visible {
+  outline: 3px solid var(--brand-gold);
+  outline-offset: -3px;
+}
+
+/* Table row keyboard focus */
+tbody tr:focus-within {
+  background: var(--bg-elevated);
+  outline: 2px solid var(--brand-gold);
+  outline-offset: -2px;
+}
+
+/* Modal trap indicator */
+.modal:focus {
+  outline: none;
+}
+
+/* =====================================================
+   PRINT ACCESSIBILITY
+   ===================================================== */
+@media print {
+  .navbar,
+  .sidebar,
+  .cookie-banner,
+  .toast-container,
+  .modal-backdrop,
+  .btn { display: none !important; }
+
+  body {
+    color: #000;
+    background: #fff;
+    font-size: 12pt;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .card {
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+}
+
+/* =====================================================
+   TOUCH TARGET SIZING (WCAG 2.5.5)
+   ===================================================== */
+button,
+[role="button"],
+a,
+input[type="checkbox"],
+input[type="radio"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.btn-sm {
+  min-height: 36px;
+}
+
+/* Inline links excluded from min-height */
+p a,
+li a,
+td a {
+  min-height: unset;
+  min-width: unset;
+}
+
+/* =====================================================
+   COLOR CONTRAST HELPERS
+   ===================================================== */
+
+/* Ensure text on gold meets 4.5:1 */
+.on-gold {
+  color: #0D1B2A; /* Navy on gold — passes AA + AAA */
+}
+
+/* Muted text minimum contrast */
+.text-muted {
+  /* var(--text-muted) is #6B7280 on white → 4.6:1 — passes AA */
+}
+
+/* Error text */
+.field-error,
+.alert--error {
+  color: var(--color-error);
+  /* #DC2626 on white → 5.1:1 — passes AA */
+}
+
+/* =====================================================
+   CUSTOM SCROLLBAR (accessibility-aware)
+   ===================================================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-sunken); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--border-radius-full);
+  border: 2px solid var(--bg-sunken);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* =====================================================
+   SETTINGS PANEL — ACCESSIBILITY TAB
+   ===================================================== */
+.a11y-preview {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-elevated);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.a11y-preview__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+/* Contrast ratio indicator */
+.contrast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--border-radius-sm);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-mono);
+}
+.contrast-badge.pass-aa   { background: var(--color-success-bg); color: var(--color-success); }
+.contrast-badge.pass-aaa  { background: rgba(79, 70, 229,0.12);   color: #136f7f; }
+.contrast-badge.fail      { background: var(--color-error-bg);   color: var(--color-error); }
